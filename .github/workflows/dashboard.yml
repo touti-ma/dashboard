@@ -1,0 +1,29 @@
+# Builds this dashboard and publishes it to GitHub Pages, with the engine of SalimMc/Dashboard-maker.
+#
+# Runs on every push to main (committing the configuration starts the first real build), by hand
+# (Actions -> Build dashboard -> Run workflow), and every 2 hours through refresh.yml.
+# Requires Settings -> Pages -> Source = "GitHub Actions".
+# Without a configuration (dashboard-configs/ or dashboard.config.json), the site is the setup page that creates it.
+# Docs: https://github.com/SalimMc/Dashboard-maker/blob/main/docs/workflows.md
+name: Build dashboard
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # read the configuration, keep history.json on the data branch
+  pages: write    # publish the site
+  id-token: write # required by the Pages deployment
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  dashboard:
+    # Skipped in the template itself; runs in every repository created from it.
+    if: github.repository != 'SalimMc/Dashboard-starter'
+    # "@v1" follows the latest v1 release of the engine: improvements arrive by themselves.
+    uses: SalimMc/Dashboard-maker/.github/workflows/build.yml@v1

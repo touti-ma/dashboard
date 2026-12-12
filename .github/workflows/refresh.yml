@@ -1,0 +1,28 @@
+# Rebuilds the dashboard every 2 hours so that it stays up to date.
+#
+# GitHub drops many scheduled runs, so each run waits, starts dashboard.yml, then starts itself again.
+# The daily cron and every push only (re)start that loop; the concurrency group keeps exactly one alive.
+# Docs: https://github.com/SalimMc/Dashboard-maker/blob/main/docs/workflows.md#refresh-loop
+name: Refresh dashboard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write # start dashboard.yml and this workflow
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    # Skipped in the template itself; runs in every repository created from it.
+    if: github.repository != 'SalimMc/Dashboard-starter'
+    uses: SalimMc/Dashboard-maker/.github/workflows/refresh.yml@v1
+    # with:
+    #   interval-minutes: 120

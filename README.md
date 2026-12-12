@@ -1,3 +1,10 @@
+<!-- dashboard-banner:start (kept up to date by the builds) -->
+<p align="center">
+  <a href="https://touti-ma.github.io/dashboard/"><img src="https://touti-ma.github.io/dashboard/banner.svg" alt="Open the dashboard" width="640"></a><br>
+  <a href="https://touti-ma.github.io/dashboard/"><b>https://touti-ma.github.io/dashboard/</b></a>
+</p>
+<!-- dashboard-banner:end -->
+
 # Dashboard starter
 
 Template for your own **GitHub dashboard**: a static site, hosted for free on GitHub Pages, about any public

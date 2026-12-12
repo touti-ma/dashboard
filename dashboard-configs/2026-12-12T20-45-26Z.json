@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "target": {
+    "kind": "repo",
+    "repo": "touti-ma/android-app"
+  },
+  "settings": {
+    "timezone": "Europe/Berlin"
+  }
+}
